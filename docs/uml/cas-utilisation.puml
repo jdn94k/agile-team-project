@@ -1,0 +1,42 @@
+@startuml cas-utilisation
+' CampusConnect - Diagramme de cas d'utilisation (TD4)
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Étudiant" as Etudiant
+actor "Organisateur" as Organisateur
+actor "Service e-mail" as Mail <<système>>
+
+rectangle "CampusConnect" {
+  usecase "Créer un compte" as UC1
+  usecase "Se connecter" as UC2
+  usecase "Consulter les événements à venir" as UC3
+  usecase "Consulter le détail d'un événement" as UC4
+  usecase "Rechercher un événement" as UC5
+  usecase "S'inscrire à un événement" as UC6
+  usecase "Annuler son inscription" as UC7
+  usecase "Créer et publier un événement" as UC8
+  usecase "Modifier / annuler un événement" as UC9
+  usecase "Consulter la liste des inscrits" as UC10
+  usecase "Envoyer une confirmation" as UC11
+}
+
+Etudiant --> UC1
+Etudiant --> UC2
+Etudiant --> UC3
+Etudiant --> UC4
+Etudiant --> UC5
+Etudiant --> UC6
+Etudiant --> UC7
+Organisateur --> UC2
+Organisateur --> UC8
+Organisateur --> UC9
+Organisateur --> UC10
+
+UC6 ..> UC2 : <<include>>
+UC6 ..> UC11 : <<include>>
+UC8 ..> UC2 : <<include>>
+UC5 ..> UC3 : <<extend>>
+UC11 --> Mail
+@enduml

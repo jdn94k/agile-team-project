@@ -1,0 +1,84 @@
+@startuml classes
+' CampusConnect - Diagramme de classes (TD4)
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide circle
+
+abstract class Utilisateur {
+  - id : Integer
+  - nom : String
+  - prenom : String
+  - email : String
+  - motDePasseHache : String
+  + seConnecter(email, motDePasse) : Boolean
+}
+
+class Etudiant {
+  - promotion : String
+  + sInscrire(evenement : Evenement) : Inscription
+  + annulerInscription(inscription : Inscription)
+}
+
+class Organisateur {
+  - association : String
+  + publier(evenement : Evenement)
+  + modifier(evenement : Evenement)
+  + annuler(evenement : Evenement)
+}
+
+class Evenement {
+  - id : Integer
+  - titre : String
+  - description : String
+  - categorie : Categorie
+  - dateHeure : DateTime
+  - lieu : String
+  - capacite : Integer
+  - statut : StatutEvenement
+  + placesRestantes() : Integer
+  + estComplet() : Boolean
+}
+
+class Inscription {
+  - id : Integer
+  - dateInscription : DateTime
+  - statut : StatutInscription
+  + annuler()
+}
+
+enum Categorie {
+  SPORT
+  CULTURE
+  SOIREE
+  CONFERENCE
+}
+
+enum StatutEvenement {
+  BROUILLON
+  PUBLIE
+  ANNULE
+}
+
+enum StatutInscription {
+  ACTIVE
+  ANNULEE
+}
+
+Utilisateur <|-- Etudiant
+Utilisateur <|-- Organisateur
+Organisateur "1" -- "0..*" Evenement : organise >
+Etudiant "1" -- "0..*" Inscription : effectue >
+Evenement "1" -- "0..*" Inscription : concerne <
+Evenement ..> Categorie
+Evenement ..> StatutEvenement
+Inscription ..> StatutInscription
+
+note bottom of Evenement
+  placesRestantes() = capacite
+  - nombre d'inscriptions ACTIVE
+end note
+note right of Inscription
+  Un étudiant a au plus une
+  inscription ACTIVE par événement
+end note
+@enduml

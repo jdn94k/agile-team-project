@@ -1,0 +1,32 @@
+@startuml sequence-inscription
+' CampusConnect - Diagramme de séquence : inscription à un événement (US08a / US08b)
+skinparam shadowing false
+autonumber
+
+actor "Étudiant" as E
+participant "Interface web" as UI
+participant "Service Inscriptions" as S
+database "Base de données" as DB
+participant "Service e-mail" as M
+
+E -> UI : clique sur « S'inscrire »
+UI -> S : demanderInscription(idEtudiant, idEvenement)
+S -> DB : vérifier inscription existante
+DB --> S : résultat
+S -> DB : compter inscriptions actives
+DB --> S : nombre d'inscrits
+
+alt inscription déjà existante (US08b)
+  S --> UI : refus « Vous êtes déjà inscrit »
+  UI --> E : affiche le message
+else événement complet (US08b)
+  S --> UI : refus « Complet »
+  UI --> E : affiche « Complet »
+else places disponibles (US08a)
+  S -> DB : créer Inscription(statut = ACTIVE)
+  DB --> S : inscription enregistrée
+  S -> M : envoyer confirmation (US10)
+  S --> UI : succès + places restantes
+  UI --> E : confirmation et mise à jour « Mes inscriptions »
+end
+@enduml
