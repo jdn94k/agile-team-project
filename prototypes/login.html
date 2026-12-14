@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect – Connexion</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6fb; display: flex; justify-content: center; padding-top: 60px; }
+    form { background: #fff; padding: 32px; border-radius: 8px; width: 320px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    h1 { font-size: 1.4rem; margin-top: 0; }
+    label { display: block; margin-top: 16px; font-weight: 600; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 24px; width: 100%; padding: 10px; background: #1f5fbf; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    .error { color: #b00020; margin-top: 12px; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <!-- CC-4 / US02 : prototype statique, aucune authentification réelle -->
+  <form id="login-form" novalidate>
+    <h1>Connexion à CampusConnect</h1>
+    <label for="email">Adresse e-mail</label>
+    <input type="email" id="email" name="email" required autocomplete="username">
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" name="password" required minlength="8" autocomplete="current-password">
+    <button type="submit">Se connecter</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const error = document.getElementById('error');
+      if (!email.checkValidity()) { error.textContent = 'Veuillez saisir une adresse e-mail valide.'; return; }
+      if (password.value.length < 8) { error.textContent = 'Le mot de passe doit contenir au moins 8 caractères.'; return; }
+      error.textContent = '';
+      alert('Prototype : la connexion sera reliée à l\'API dans un prochain sprint.');
+    });
+  </script>
+</body>
+</html>
